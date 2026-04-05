@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Idea & Launch Plan Builder | OpenClaw Success System</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; 
+            line-height: 1.6; 
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            min-height: 100vh;
+            padding: 2rem 1rem;
+        }
+        .container { max-width: 900px; margin: 0 auto; }
+        .card { 
+            background: white; 
+            border-radius: 20px; 
+            padding: 3rem 2.5rem; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            margin-bottom: 2rem;
+        }
+        h1 { 
+            font-size: 2.5rem; 
+            color: #11998e; 
+            margin-bottom: 1rem; 
+            line-height: 1.2;
+            text-align: center;
+        }
+        .subtitle { 
+            font-size: 1.2rem; 
+            color: #666; 
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .intro-box { 
+            background: #f0fff4; 
+            padding: 2rem; 
+            border-radius: 12px; 
+            margin: 2rem 0;
+            border-left: 4px solid #11998e;
+        }
+        .intro-box ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+        .intro-box li {
+            padding: 0.5rem 0;
+            color: #444;
+            font-size: 1.1rem;
+        }
+        .intro-box li::before {
+            content: '✓';
+            color: #11998e;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+        .step-indicator { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .step { 
+            width: 8%; 
+            height: 8px; 
+            background: #e0e0e0; 
+            border-radius: 4px; 
+            transition: all 0.3s;
+            margin-bottom: 0.5rem;
+        }
+        .step.active { background: #11998e; }
+        .step.complete { background: #38ef7d; }
+        .question { 
+            font-size: 1.5rem; 
+            font-weight: 600; 
+            color: #333; 
+            margin-bottom: 1.5rem;
+        }
+        .helper { 
+            color: #666; 
+            margin-bottom: 1.5rem; 
+            font-size: 1rem; 
+            line-height: 1.8;
+        }
+        textarea { 
+            width: 100%; 
+            min-height: 120px; 
+            padding: 1rem; 
+            font-size: 1rem; 
+            border: 2px solid #e0e0e0; 
+            border-radius: 8px; 
+            font-family: inherit; 
+            margin-bottom: 1rem; 
+            transition: border 0.3s;
+        }
+        textarea:focus { outline: none; border-color: #11998e; }
+        button { 
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%); 
+            color: white; 
+            padding: 1rem 2rem; 
+            font-size: 1.1rem; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            width: 100%; 
+            font-weight: 600; 
+            transition: transform 0.2s;
+        }
+        button:hover { transform: translateY(-2px); }
+        button:disabled { opacity: 0.5; cursor: not-allowed; }
+        button.secondary { 
+            background: #666; 
+            width: auto; 
+            margin-right: 1rem;
+        }
+        .choice-buttons { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 1rem; 
+            margin-bottom: 1rem;
+        }
+        .choice-btn { 
+            background: white; 
+            border: 2px solid #e0e0e0; 
+            color: #333; 
+            padding: 1rem; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            transition: all 0.3s;
+            text-align: center;
+        }
+        .choice-btn:hover { 
+            border-color: #11998e; 
+            background: #f0fff4;
+        }
+        .choice-btn.selected { 
+            border-color: #11998e; 
+            background: #11998e; 
+            color: white;
+        }
+        .summary-box { 
+            background: #f0fff4; 
+            padding: 2rem; 
+            border-radius: 12px; 
+            margin: 2rem 0;
+            border-left: 4px solid #11998e;
+        }
+        .summary-box h3 { 
+            color: #11998e; 
+            margin-bottom: 1rem;
+        }
+        .summary-box h4 {
+            color: #333;
+            margin: 1rem 0 0.5rem 0;
+        }
+        .summary-box ul {
+            padding-left: 1.5rem;
+            line-height: 2;
+        }
+        .business-card {
+            background: white;
+            border: 2px solid #11998e;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+        .business-card h4 {
+            color: #11998e;
+            margin-bottom: 0.5rem;
+        }
+        .business-card .badge {
+            display: inline-block;
+            background: #38ef7d;
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin: 0.5rem 0;
+        }
+        .result { max-width: 900px; margin: 0 auto; }
+        .result pre { 
+            background: #f5f5f5; 
+            padding: 2rem; 
+            border-radius: 12px; 
+            white-space: pre-wrap; 
+            font-size: 0.95rem; 
+            line-height: 1.8; 
+            margin: 2rem 0;
+            max-height: 600px;
+            overflow-y: auto;
+        }
+        .hidden { display: none; }
+        .encouragement {
+            background: #fffbea;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid #ffc107;
+            font-style: italic;
+            color: #856404;
+        }
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .card { padding: 2rem 1.5rem; }
+            .step { width: 7%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id="welcome" class="screen">
+            <div class="card">
+                <h1>🚀 Business Idea & Launch Plan Builder</h1>
+                <p class="subtitle">Discover the best business idea for you and build a simple plan to get started</p>
+                
+                <div class="intro-box">
+                    <p style="font-size: 1.1rem; margin-bottom: 1rem;">Find your niche, choose a simple offer, and get a step-by-step plan without overwhelm or expensive tools.</p>
+                    
+                    <p style="font-weight: 600; margin: 1.5rem 0 0.5rem 0;">By the end, you'll have:</p>
+                    <ul>
+                        <li>A recommended business idea that fits YOU</li>
+                        <li>A clear niche you can own</li>
+                        <li>A simple offer people will pay for</li>
+                        <li>A 30-day launch plan</li>
+                        <li>Your first money strategy</li>
+                        <li>Confidence to take action</li>
+                    </ul>
+                </div>
+                
+                <div class="encouragement">
+                    💡 You don't need everything figured out. This will guide you step-by-step. No overwhelm, no expensive tools required.
+                </div>
+                
+                <button onclick="startBuilder()">Let's Build My Plan →</button>
+            </div>
+        </div>
+        
+        <div id="builder" class="screen hidden">
+            <div class="card">
+                <div class="step-indicator" id="stepIndicator"></div>
+                
+                <h2 class="question" id="question"></h2>
+                <p class="helper" id="helper"></p>
+                
+                <div id="inputArea"></div>
+                <div id="summaryArea"></div>
+                
+                <button id="nextBtn" onclick="nextStep()">Next →</button>
+            </div>
+        </div>
+        
+        <div id="result" class="screen hidden">
+            <div class="card result">
+                <h1>🎉 Your Business Launch Blueprint is Ready!</h1>
+                <p class="subtitle">Here's your complete plan to launch your business in 30 days</p>
+                
+                <pre id="blueprint"></pre>
+                
+                <button onclick="downloadBlueprint()">📥 Download Your Blueprint</button>
+                <button class="secondary" onclick="location.reload()">Create Another</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = {
+            discovery: [
+                { q: "What experience do you have? (Think: jobs, life experiences, hobbies, skills)", helper: "Don't overthink this. What have you done that someone might find valuable?" },
+                { q: "What kinds of work have you done?", helper: "List any jobs, projects, or volunteer work - even if it seems unrelated." },
+                { q: "What do people ask you for help with?", helper: "Think about friends, family, coworkers - what do they come to YOU for?" },
+                { q: "What do you enjoy doing?", helper: "What lights you up? What could you talk about for hours?" }
+            ],
+            preferences: [
+                { q: "Do you prefer working with people locally, online, or both?", type: "choice", choices: ["Local (in-person)", "Online only", "Both (hybrid)"] },
+                { q: "Do you want something simple to start, or something you can grow big over time?", type: "choice", choices: ["Simple & easy to start", "Something I can grow big", "Start simple, grow later"] }
+            ]
+        };
+
+        let currentSection = 'discovery';
+        let currentQ = 0;
+        let answers = {};
+        let totalSteps = 11;
+        let currentStep = 0;
+
+        function startBuilder() {
+            document.getElementById('welcome').classList.add('hidden');
+            document.getElementById('builder').classList.remove('hidden');
+            renderStepIndicator();
+            showQuestion();
+        }
+
+        function renderStepIndicator() {
+            const indicator = document.getElementById('stepIndicator');
+            indicator.innerHTML = '';
+            for (let i = 0; i < totalSteps; i++) {
+                const step = document.createElement('div');
+                step.className = 'step';
+                if (i < currentStep) step.classList.add('complete');
+                if (i === currentStep) step.classList.add('active');
+                indicator.appendChild(step);
+            }
+        }
+
+        function showQuestion() {
+            let questionSet = currentSection === 'discovery' ? questions.discovery : questions.preferences;
+            
+            if (currentQ >= questionSet.length) {
+                if (currentSection === 'discovery') {
+                    currentSection = 'preferences';
+                    currentQ = 0;
+                    questionSet = questions.preferences;
+                } else {
+                    generateRecommendations();
+                    return;
+                }
+            }
+
+            const q = questionSet[currentQ];
+            document.getElementById('question').textContent = q.q;
+            document.getElementById('helper').textContent = q.helper || '';
+            document.getElementById('summaryArea').innerHTML = '';
+
+            if (q.type === 'choice') {
+                let html = '<div class="choice-buttons">';
+                q.choices.forEach((choice, i) => {
+                    html += `<div class="choice-btn" onclick="selectChoice('${currentSection}_${currentQ}', '${choice}')">${choice}</div>`;
+                });
+                html += '</div>';
+                document.getElementById('inputArea').innerHTML = html;
+            } else {
+                document.getElementById('inputArea').innerHTML = '<textarea id="answer" placeholder="Type your answer here..." autofocus></textarea>';
+                document.getElementById('answer').focus();
+            }
+
+            renderStepIndicator();
+        }
+
+        function selectChoice(key, choice) {
+            document.querySelectorAll('.choice-btn').forEach(btn => btn.classList.remove('selected'));
+            event.target.classList.add('selected');
+            answers[key] = choice;
+        }
+
+        function nextStep() {
+            const input = document.getElementById('answer');
+            if (input) {
+                const answer = input.value.trim();
+                if (!answer) return;
+                answers[`${currentSection}_${currentQ}`] = answer;
+            } else if (!answers[`${currentSection}_${currentQ}`]) {
+                return; // Choice not selected
+            }
+
+            currentQ++;
+            currentStep++;
+            showQuestion();
+        }
+
+        function generateRecommendations() {
+            currentStep++;
+            renderStepIndicator();
+
+            const experience = answers.discovery_0 || 'various experiences';
+            const workDone = answers.discovery_1 || 'multiple types of work';
+            const helpWith = answers.discovery_2 || 'solving problems';
+            const enjoy = answers.discovery_3 || 'helping others';
+            const location = answers.preferences_0 || 'online';
+            const growthGoal = answers.preferences_1 || 'start simple';
+
+            const ideas = generateBusinessIdeas(experience, workDone, helpWith, enjoy, location, growthGoal);
+            
+            showBusinessIdeas(ideas);
+        }
+
+        function generateBusinessIdeas(exp, work, help, enjoy, loc, growth) {
+            const isLocal = loc.includes('Local');
+            const isOnline = loc.includes('Online') || loc.includes('Both');
+            
+            const ideas = [];
+
+            // Idea 1: Local Service (if local preference)
+            if (isLocal || loc.includes('Both')) {
+                ideas.push({
+                    name: "Local Service Business",
+                    why: `Based on your ${exp.substring(0, 50)}... you have hands-on experience that local people need.`,
+                    whatToDo: "Offer your skills directly to local customers - consulting, services, or done-for-you work",
+                    money: "Charge per project, hourly, or monthly retainer",
+                    difficulty: "Simple",
+                    recommended: growth.includes('Simple')
+                });
+            }
+
+            // Idea 2: Newsletter Business
+            if (isOnline || loc.includes('Both')) {
+                ideas.push({
+                    name: "Local Newsletter + Community Builder",
+                    why: `You could help local businesses get visibility while building an audience you own.`,
+                    whatToDo: "Start a local newsletter, share community news, sell ad space to local businesses",
+                    money: "Ad sales, sponsorships, affiliate partnerships",
+                    difficulty: "Simple",
+                    recommended: true
+                });
+            }
+
+            // Idea 3: Coaching/Teaching
+            ideas.push({
+                name: "Coaching or Teaching Business",
+                why: `People already ask you about ${help.substring(0, 50)}... - you can help more people with this.`,
+                whatToDo: "Coach or teach others what you know through 1-on-1 calls, group coaching, or simple courses",
+                money: "Sell packages, monthly memberships, or one-time courses",
+                difficulty: "Moderate",
+                recommended: false
+            });
+
+            return ideas.slice(0, 3);
+        }
+
+        function showBusinessIdeas(ideas) {
+            document.getElementById('question').textContent = "Your Personalized Business Ideas";
+            document.getElementById('helper').textContent = "Based on your answers, here are 3 business ideas tailored to you:";
+            
+            let html = '';
+            ideas.forEach((idea, i) => {
+                const badge = idea.recommended ? '<span class="badge">✓ BEST STARTING OPTION</span>' : '';
+                html += `
+                    <div class="business-card">
+                        <h4>${idea.name}</h4>
+                        ${badge}
+                        <p><strong>Why it fits you:</strong> ${idea.why}</p>
+                        <p><strong>What you'd do:</strong> ${idea.whatToDo}</p>
+                        <p><strong>How it makes money:</strong> ${idea.money}</p>
+                        <p><strong>Difficulty:</strong> ${idea.difficulty}</p>
+                    </div>
+                `;
+            });
+
+            document.getElementById('inputArea').innerHTML = '';
+            document.getElementById('summaryArea').innerHTML = html;
+            
+            document.getElementById('nextBtn').textContent = "Choose My Path →";
+            document.getElementById('nextBtn').onclick = function() {
+                answers.chosen_idea = ideas.find(i => i.recommended) || ideas[0];
+                buildNiche();
+            };
+        }
+
+        function buildNiche() {
+            currentStep++;
+            renderStepIndicator();
+
+            const helpWith = answers.discovery_2 || 'solving their problems';
+            
+            const nicheStatement = `I help [local business owners] get [more customers] without [expensive marketing agencies]`;
+            
+            const painPoints = [
+                "Struggling to get consistent customers",
+                "Wasting money on marketing that doesn't work",
+                "No time to figure out social media or websites"
+            ];
+
+            const desires = [
+                "Consistent stream of new customers",
+                "Simple marketing that actually works",
+                "More time to focus on their business"
+            ];
+
+            const contentTopics = [
+                "Quick marketing wins for local businesses",
+                "Behind-the-scenes of successful local campaigns",
+                "Simple tools that replace expensive agencies"
+            ];
+
+            document.getElementById('question').textContent = "Your Niche & Audience";
+            document.getElementById('helper').textContent = "Here's who you help and what they need:";
+            document.getElementById('inputArea').innerHTML = '';
+            
+            const summary = `
+                <div class="summary-box">
+                    <h3>Your Niche Statement</h3>
+                    <p style="font-size: 1.2rem; font-weight: 600; margin: 1rem 0;">"${nicheStatement}"</p>
+                    
+                    <h4>Their Pain Points:</h4>
+                    <ul>
+                        ${painPoints.map(p => `<li>${p}</li>`).join('')}
+                    </ul>
+                    
+                    <h4>Their Desires:</h4>
+                    <ul>
+                        ${desires.map(d => `<li>${d}</li>`).join('')}
+                    </ul>
+                    
+                    <h4>Content Topics to Attract Them:</h4>
+                    <ul>
+                        ${contentTopics.map(t => `<li>${t}</li>`).join('')}
+                    </ul>
+                </div>
+            `;
+
+            document.getElementById('summaryArea').innerHTML = summary;
+            
+            answers.niche = nicheStatement;
+            answers.painPoints = painPoints;
+            answers.desires = desires;
+            answers.contentTopics = contentTopics;
+
+            document.getElementById('nextBtn').textContent = "Build My Offer →";
+            document.getElementById('nextBtn').onclick = createOffer;
+        }
+
+        function createOffer() {
+            currentStep++;
+            renderStepIndicator();
+
+            const offerName = "Local Business Marketing Package";
+            const whatYouSell = "Help local businesses get more customers through simple, affordable marketing";
+            const whoItsFor = "Local business owners who want results without the complexity or high costs";
+            const pricing = "$500-1500/month or $2500-5000 for done-for-you projects";
+            const weeklyWork = `
+                - Post 3-5 times per week on their behalf
+                - Manage leads and follow-ups
+                - Run simple local ad campaigns
+                - Report results monthly
+            `;
+
+            document.getElementById('question').textContent = "Your Starter Offer";
+            document.getElementById('helper').textContent = "Here's the simplest way to start making money:";
+            document.getElementById('inputArea').innerHTML = '';
+            
+            const summary = `
+                <div class="summary-box">
+                    <h3>${offerName}</h3>
+                    <p><strong>What you sell:</strong> ${whatYouSell}</p>
+                    <p><strong>Who it's for:</strong> ${whoItsFor}</p>
+                    <p><strong>Simple pricing:</strong> ${pricing}</p>
+                    
+                    <h4>What you would actually do each week:</h4>
+                    <pre style="background: white; padding: 1rem; border-left: 3px solid #11998e;">${weeklyWork}</pre>
+                    
+                    <div class="encouragement">
+                        💡 Why this works: It's simple, proven, and you can start with just 1-2 clients while you learn and improve.
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('summaryArea').innerHTML = summary;
+            
+            answers.offer = {
+                name: offerName,
+                what: whatYouSell,
+                who: whoItsFor,
+                pricing: pricing,
+                work: weeklyWork
+            };
+
+            document.getElementById('nextBtn').textContent = "See My 30-Day Plan →";
+            document.getElementById('nextBtn').onclick = show30DayPlan;
+        }
+
+        function show30DayPlan() {
+            currentStep++;
+            renderStepIndicator();
+
+            const plan = `
+<strong>WEEK 1: Foundation</strong>
+• Day 1-2: Finalize your niche and offer
+• Day 3-4: Set up your profile (LinkedIn, Facebook, or local platform)
+• Day 5-7: Create your first lead magnet (free guide or checklist)
+
+<strong>WEEK 2: Build Your System</strong>
+• Day 8-10: Build your lead capture page (PageSprout)
+• Day 11-13: Set up email follow-up (Global Control)
+• Day 14: Test everything - make sure it works
+
+<strong>WEEK 3: Start Building Audience</strong>
+• Day 15-17: Post valuable content 3x this week
+• Day 18-20: Join local business groups and engage
+• Day 21: Start your simple newsletter if relevant (Letterman)
+
+<strong>WEEK 4: Introduce Your Offer</strong>
+• Day 22-24: Share case study or example result
+• Day 25-27: Make your offer publicly and in DMs
+• Day 28-30: Follow up with interested leads
+            `;
+
+            document.getElementById('question').textContent = "Your 30-Day Launch Plan";
+            document.getElementById('helper').textContent = "Follow this simple plan to launch your business:";
+            document.getElementById('inputArea').innerHTML = '';
+            
+            const summary = `
+                <div class="summary-box">
+                    <pre style="background: white; padding: 1.5rem; line-height: 2;">${plan}</pre>
+                    
+                    <div class="encouragement">
+                        💡 Each step is achievable. You don't need to be perfect - just consistent.
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('summaryArea').innerHTML = summary;
+            
+            answers.plan30day = plan;
+
+            document.getElementById('nextBtn').textContent = "See My First Money Plan →";
+            document.getElementById('nextBtn').onclick = showFirstMoneyPlan;
+        }
+
+        function showFirstMoneyPlan() {
+            currentStep++;
+            renderStepIndicator();
+
+            const moneyPlan = `
+<strong>Goal: Get your first $100 or first client in 7-14 days</strong>
+
+<strong>What to post:</strong>
+• Story of helping someone locally
+• 3 quick tips for [their problem]
+• Ask: "What's your biggest struggle with [topic]?"
+
+<strong>Where to post:</strong>
+• Local Facebook groups
+• Your personal profile
+• LinkedIn (if B2B)
+
+<strong>What to say when introducing your offer:</strong>
+"I'm helping a few local business owners get more customers without spending a fortune on marketing. If that sounds interesting, send me a message and I'll share what I'm doing."
+
+<strong>Simple DM script when they reply:</strong>
+"Hey! Thanks for reaching out. I'm working with a couple local businesses to help them get more customers using simple, affordable marketing. I'd love to chat for 15 minutes and see if I can help you too - no pressure. When works for a quick call?"
+
+<strong>On the call:</strong>
+1. Ask about their biggest challenge
+2. Share how you can help
+3. If it's a fit, offer a simple package
+
+<strong>First client pricing:</strong>
+Keep it simple: $500-1000 for a first project or first month.
+            `;
+
+            document.getElementById('question').textContent = "Your First Money Plan";
+            document.getElementById('helper').textContent = "Here's how to earn your first $100 or land your first client:";
+            document.getElementById('inputArea').innerHTML = '';
+            
+            const summary = `
+                <div class="summary-box">
+                    <pre style="background: white; padding: 1.5rem; line-height: 2;">${moneyPlan}</pre>
+                    
+                    <div class="encouragement">
+                        💡 This feels fast and doable because it IS. You don't need a fancy website or perfect plan - just start conversations.
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('summaryArea').innerHTML = summary;
+            
+            answers.firstMoney = moneyPlan;
+
+            document.getElementById('nextBtn').textContent = "Get My Complete Blueprint →";
+            document.getElementById('nextBtn').onclick = showFinalBlueprint;
+        }
+
+        function showFinalBlueprint() {
+            const blueprint = `# YOUR BUSINESS LAUNCH BLUEPRINT
+
+Generated by OpenClaw Success System
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 1. YOUR BUSINESS IDEA
+
+${answers.chosen_idea?.name || 'Local Service Business'}
+
+Why it fits you:
+${answers.chosen_idea?.why || 'Based on your experience and what people already ask you for help with.'}
+
+What you'll actually do:
+${answers.chosen_idea?.whatToDo || 'Offer your skills and knowledge to help local customers.'}
+
+How it makes money:
+${answers.chosen_idea?.money || 'Charge per project, hourly, or monthly retainer.'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 2. YOUR NICHE STATEMENT
+
+${answers.niche || 'I help [who] get [result] without [pain]'}
+
+Pain Points You Solve:
+${(answers.painPoints || []).map((p, i) => `${i + 1}. ${p}`).join('\n')}
+
+Desires You Fulfill:
+${(answers.desires || []).map((d, i) => `${i + 1}. ${d}`).join('\n')}
+
+Content Topics to Attract Them:
+${(answers.contentTopics || []).map((t, i) => `${i + 1}. ${t}`).join('\n')}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 3. YOUR STARTER OFFER
+
+${answers.offer?.name || 'Your Service/Product'}
+
+What you sell: ${answers.offer?.what || 'Your expertise and help'}
+Who it's for: ${answers.offer?.who || 'People who need your skills'}
+Pricing: ${answers.offer?.pricing || '$500-1500'}
+
+What you do each week:
+${answers.offer?.work || '- Deliver your service\n- Follow up with clients\n- Improve your process'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 4. YOUR SIMPLE BUSINESS MODEL
+
+Traffic → Leads → Follow-Up → Offer → Sale
+
+Traffic: Post content, engage in groups, network locally
+Leads: Capture emails with free guides or checklists
+Follow-Up: Send helpful emails, build relationships
+Offer: Present your service naturally
+Sale: Close the deal and deliver results
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 5. YOUR 30-DAY LAUNCH PLAN
+
+${answers.plan30day || 'Week 1: Foundation\nWeek 2: Build System\nWeek 3: Content\nWeek 4: Sell'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 6. YOUR FIRST MONEY PLAN
+
+${answers.firstMoney || 'Start conversations, make your offer, close your first client.'}
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## 7. TOOLS TO SPEED THIS UP (OPTIONAL)
+
+When you're ready to move faster and simplify everything:
+
+PageSprout: Build pages and capture leads
+Global Control: Manage contacts and follow-ups
+Letterman: Create newsletters and content
+MintBird: Sell your offers
+
+These tools replace a bunch of expensive software and keep things simple.
+
+You can follow this plan manually, or use these tools to execute faster.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+## NEXT STEP
+
+You have everything you need to start.
+
+Pick ONE thing from Week 1 and do it today.
+
+Then do the next thing tomorrow.
+
+You've got this.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Built with the Stu Sutherland Philosophy
+OpenClaw Success System
+`;
+
+            document.getElementById('blueprint').textContent = blueprint;
+            document.getElementById('builder').classList.add('hidden');
+            document.getElementById('result').classList.remove('hidden');
+        }
+
+        function downloadBlueprint() {
+            const blueprint = document.getElementById('blueprint').textContent;
+            const blob = new Blob([blueprint], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Business-Launch-Blueprint.md';
+            a.click();
+        }
+    </script>
+</body>
+</html>
